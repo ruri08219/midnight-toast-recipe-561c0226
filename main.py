@@ -20,6 +20,10 @@ ENTRY = (
 
 
 def main():
+    # The sealed scorer only accepts 1-600 UTF-8 characters, not only
+    # whitespace: refuse to write an entry that would fail the gate.
+    if not 1 <= len(ENTRY) <= 600 or not ENTRY.strip():
+        raise SystemExit("entry fails the 1-600 character gate")
     os.makedirs("/output", exist_ok=True)
     data = ENTRY.encode("utf-8")
     fd, tmp_path = tempfile.mkstemp(dir="/output", prefix=".entry-", suffix=".tmp")
